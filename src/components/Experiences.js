@@ -207,24 +207,23 @@ const Experiences = () => {
       date: "December 2024 - Present",
       experiences: [
         {
-          company: "Wellness Marketing",
-          position: "Web Developer / Consultant",
+          company: "Wellness Marketing AU",
+          position: "Freelance Web Developer",
           duration: "December 2024 - Present",
           experience: [
-            "Maintaining and enhancing multiple client websites across WordPress and Shopify, ensuring consistent UI/UX and responsive behavior across devices.",
-            "Customizing WordPress themes and site functionality using HTML, CSS, and JavaScript, handling bug fixes, layout improvements, and ongoing site updates.",
-            "Developing and customizing Shopify storefront pages using Liquid templates and sections, collaborating remotely with designers and stakeholders while performing QA checks before release.",
+            "Built a Shopify ordering flow for plan-managed NDIS customers. Shoppers enter their plan manager’s details in the cart, and a Cloudflare Worker creates a draft order and sends the manager an invoice.",
+            "Built size guides, garment care sections, and product video pop-ups that store staff can update for each product using Shopify metafields.",
+            "Updated a WooCommerce cricket camp booking form so families can register several players in one order, with each player’s details recorded and pricing based on group size.",
+            "Built and launched the Koala Island Foundation website in WordPress and Elementor, tested its responsive layouts, and handed over a site backup.",
           ],
           technology: [
-            "WordPress",
             "Shopify",
             "Liquid",
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Responsive Design",
-            "Theme Customization",
-            "Plugin Maintenance",
+            "Shopify Metafields",
+            "Cloudflare Workers",
+            "WordPress",
+            "WooCommerce",
+            "Elementor",
             "QA / Testing",
           ],
         },
@@ -232,23 +231,23 @@ const Experiences = () => {
     },
     {
       country: "United Arab Emirates",
-      flagAlt: "Dubai Flag",
+      flagAlt: "United Arab Emirates Flag",
       flagSrc: uaeFlag,
-      date: "2021 - Present",
+      date: "2021 - 2025",
       experiences: [
         {
           company: "Holiday Factory",
-          position: "Frontend Developer",
+          position: "Frontend Web Developer",
           duration: "May 2021 - October 2025",
           experience: [
-            "Managing and maintaining the frontend of Holiday Factory's booking platform, translating PSD/Figma designs into responsive interfaces.",
-            "Developed OTP verification flows and integrated API-driven booking data, improving reliability and reducing manual price updates by 95%.",
-            "Refactored booking engine pages using Vanilla JavaScript, jQuery, and JSP, creating reusable components and reducing form errors by 80% while supporting launches like Holiday Factory Premium and Holiday Factory Georgia.",
+            "Built more than 100 mobile-friendly campaign and offer pages for bank promotions, public holidays, and travel deals. Customers bought more than 5,000 vouchers through these pages.",
+            "Connected deal pages to backend pricing data with JavaScript, cutting price update time by 80%.",
+            "Helped rebuild the booking engine with JavaScript, jQuery, and JSP, building more than 50 JSP components and contributing to the one-time password verification flow.",
+            "Led frontend development for the Georgia website and built pages for Holiday Factory Premium.",
           ],
           technology: [
             "React",
             "JavaScript",
-            "Vanilla JavaScript",
             "jQuery",
             "JSP",
             "HTML",
@@ -275,12 +274,13 @@ const Experiences = () => {
       experiences: [
         {
           company: "TELUS International Philippines",
-          position: "Team Leader / Intermediate Web Developer",
-          duration: "2014 - 2021",
+          position: "Intermediate Web Developer • Team Leader",
+          duration: "December 2014 - March 2021",
           experience: [
-            "Built and enhanced internal CMS features using Ruby on Rails, JavaScript, HTML, and CSS, collaborating through GitHub for version control and team development.",
-            "Delivered high-volume product page launches using Contentful CMS within Agile workflows, ensuring consistent structure and quality across releases.",
-            "Led and mentored a team of 9 Web Developers and 1 .NET Developer, supporting production delivery, QA standards, and team development.",
+            "Built product and plan pages for flagship device launches, supporting more than 1,000 orders from business customers.",
+            "Shortened the ordering process by carrying the customer’s selected device and plan from the landing page into checkout.",
+            "Worked with stakeholders on content and design requirements and trained product owners and QA colleagues on the CMS and launch process.",
+            "Joined as a web developer in 2014, earned a promotion in 2017, and went on to lead nine web developers and one .NET developer.",
           ],
           technology: [
             "Ruby on Rails",
@@ -295,15 +295,15 @@ const Experiences = () => {
           ],
         },
         {
-          company: "HSBC Electronic Data Processing Philippines",
-          position: "Web Production Officer",
-          duration: "2010 - 2014",
+          company: "HSBC Electronic Data Processing",
+          position: "Web Associate, promoted to Web Production Officer in 2013",
+          duration: "June 2010 - December 2014",
           experience: [
-            "Managed website updates across multiple CMS platforms, ensuring accuracy and QA validation.",
-            "Created training materials and ISO documentation to standardize workflows and improve operational efficiency.",
-            "Implemented process improvements that reduced publishing errors and streamlined web production tasks.",
+            "Maintained HSBC’s public websites and intranet using Sitecore and internal CMS platforms, reviewing updates against the bank’s publishing standards.",
+            "Documented publishing and quality checks for ISO certification, trained colleagues on the process, and helped them write their own procedures.",
           ],
           technology: [
+            "Sitecore",
             "CMS",
             "HTML",
             "CSS",
@@ -369,7 +369,7 @@ const Experiences = () => {
                           key={detailIndex}
                           style={{ marginBottom: "8px", color: "#cbd5e1" }}
                         >
-                          <span dangerouslySetInnerHTML={{ __html: detail }} />
+                          {detail}
                         </li>
                       ))}
                     </ul>

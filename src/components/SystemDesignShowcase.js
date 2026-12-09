@@ -306,7 +306,6 @@ export default function SystemDesignShowcase() {
             <CvGrid>
               <CvText>
                 <SectionLabel>Curriculum Vitae</SectionLabel>
-                <CvTitle>View my CV at a glance.</CvTitle>
                 <CvDescription>
                   A concise snapshot of my experience across frontend
                   development, eCommerce builds, UI implementation, and

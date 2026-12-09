@@ -309,7 +309,6 @@ const About = React.forwardRef(({ theme }, ref) => {
             </PhotoWrap>
 
             <Content>
-              <Eyebrow theme={theme}>About Me</Eyebrow>
               <Title variants={itemVariants} theme={theme}>
                 <Accent theme={theme}>
                   I build clean frontend with full-stack exposure for product interfaces.

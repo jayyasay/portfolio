@@ -208,7 +208,7 @@ const fadeUp = {
 
 const downloadPDF = () => {
   const link = document.createElement("a");
-  link.href = `${process.env.PUBLIC_URL}/paolojayyasay_cv_2026.pdf`;
+  link.href = `${process.env.PUBLIC_URL}/paolojayyasay_cv_2027.pdf`;
   link.download = "paolojayyasay_cv.pdf";
   link.click();
 };
@@ -220,8 +220,6 @@ const Experience = () => {
       <Container>
         <Card>
           <Left>
-            <Eyebrow>Curriculum Vitae</Eyebrow>
-
             <Title
               variants={fadeLeft}
               initial="hidden"

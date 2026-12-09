@@ -59,22 +59,12 @@ p,a  {
   width: 100%;
 }
 
-.pdfSize, .pdfSize div canvas, .pdfSize div .react-pdf__Page__textContent, .react-pdf__Page__annotations {
-  width: 100% !important;
-  height: auto !important;
-}
-
 @media screen and (min-width: 768px) {
   h1 {
     padding-left: unset;
   }
   #root {
     padding: 0;
-  }
-  .pdfSize, .pdfSize div canvas, .pdfSize div .react-pdf__Page__textContent, .react-pdf__Page__annotations {
-    width: 612px !important;
-    height: 792px !important;
-    margin: auto;
   }
   #root .active {
     width: unset;
