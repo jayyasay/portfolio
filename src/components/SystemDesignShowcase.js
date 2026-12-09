@@ -1004,20 +1004,6 @@ const CvGrid = styled.div`
 
 const CvText = styled.div``;
 
-const CvTitle = styled.h3`
-  margin: 8px 0 0;
-  color: #0f172a;
-  font-size: 48px;
-  line-height: 0.98;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-
-  @media (max-width: 767px) {
-    font-size: 36px;
-    line-height: 1;
-  }
-`;
-
 const CvDescription = styled.p`
   margin: 18px 0 0;
   max-width: 500px;

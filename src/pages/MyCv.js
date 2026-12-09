@@ -49,21 +49,6 @@ const Left = styled.div`
   align-items: flex-start;
 `;
 
-const Eyebrow = styled.span`
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #5b6475;
-  background: rgba(16, 24, 40, 0.04);
-  border: 1px solid rgba(16, 24, 40, 0.06);
-`;
-
 const Title = styled(motion.h2)`
   margin: 0 0 14px;
   font-size: clamp(2rem, 4.3vw, 3.7rem);
