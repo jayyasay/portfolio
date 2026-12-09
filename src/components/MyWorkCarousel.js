@@ -313,6 +313,40 @@ const MyWorkCarousel = () => {
         </Header>
 
         <CarouselShell>
+          <WorkUpdate>
+            I’m updating this section. In the meantime, feel free to browse my
+            current projects below.
+          </WorkUpdate>
+
+          <ThumbRail ref={railRef}>
+            {projects.map((project, index) => (
+              <ThumbCard
+                key={project.id}
+                ref={(el) => (thumbRefs.current[index] = el)}
+                onClick={() => goToSlide(index)}
+                $active={index === activeIndex}
+                as={motion.button}
+                whileHover={!isAnimating ? { y: -3 } : undefined}
+                whileTap={!isAnimating ? { scale: 0.98 } : undefined}
+                type="button"
+                disabled={isAnimating}
+              >
+                <ThumbImageWrap>
+                  <ThumbImage src={project.thumbnail} alt="" />
+                </ThumbImageWrap>
+
+                <ThumbText>
+                  <ThumbTitle $active={index === activeIndex}>
+                    {project.title}
+                  </ThumbTitle>
+                  <ThumbCategory $active={index === activeIndex}>
+                    {project.category}
+                  </ThumbCategory>
+                </ThumbText>
+              </ThumbCard>
+            ))}
+          </ThumbRail>
+
           <PreviewCard ref={previewCardRef}>
             <PreviewTop>
               <PreviewMeta>
@@ -422,35 +456,6 @@ const MyWorkCarousel = () => {
               </ContentSide>
             </ContentRow>
           </PreviewCard>
-
-          <ThumbRail ref={railRef}>
-            {projects.map((project, index) => (
-              <ThumbCard
-                key={project.id}
-                ref={(el) => (thumbRefs.current[index] = el)}
-                onClick={() => goToSlide(index)}
-                $active={index === activeIndex}
-                as={motion.button}
-                whileHover={!isAnimating ? { y: -3 } : undefined}
-                whileTap={!isAnimating ? { scale: 0.98 } : undefined}
-                type="button"
-                disabled={isAnimating}
-              >
-                <ThumbImageWrap>
-                  <ThumbImage src={project.thumbnail} alt={project.title} />
-                </ThumbImageWrap>
-
-                <ThumbText>
-                  <ThumbTitle $active={index === activeIndex}>
-                    {project.title}
-                  </ThumbTitle>
-                  <ThumbCategory $active={index === activeIndex}>
-                    {project.category}
-                  </ThumbCategory>
-                </ThumbText>
-              </ThumbCard>
-            ))}
-          </ThumbRail>
         </CarouselShell>
 
         {createPortal(
@@ -617,6 +622,17 @@ const CarouselShell = styled.div`
   display: flex;
   flex-direction: column;
   gap: 22px;
+`;
+
+const WorkUpdate = styled.p`
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid #d9dce2;
+  border-radius: 16px;
+  background: #eceef2;
+  color: #475467;
+  font-size: 0.95rem;
+  line-height: 1.55;
 `;
 
 const PreviewCard = styled.div`

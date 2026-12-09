@@ -129,25 +129,6 @@ const Content = styled.div`
   }
 `;
 
-const Eyebrow = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
-  padding: 8px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-  color: ${({ theme }) => (theme === "dark" ? "#d1d5db" : "#334155")};
-  background: ${({ theme }) =>
-    theme === "dark" ? "rgba(255,255,255,0.05)" : "rgba(15,23,42,0.05)"};
-  border: 1px solid
-    ${({ theme }) =>
-      theme === "dark" ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)"};
-`;
-
 const Title = styled(motion.h2)`
   margin: 0;
   font-size: clamp(2.2rem, 5vw, 4.5rem);
@@ -309,7 +290,6 @@ const About = React.forwardRef(({ theme }, ref) => {
             </PhotoWrap>
 
             <Content>
-              <Eyebrow theme={theme}>About Me</Eyebrow>
               <Title variants={itemVariants} theme={theme}>
                 <Accent theme={theme}>
                   I build clean frontend with full-stack exposure for product interfaces.

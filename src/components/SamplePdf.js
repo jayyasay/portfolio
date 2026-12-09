@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Document, Page } from "react-pdf";
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -10,12 +10,7 @@ const Flex = styled.div`
   width: fit-content;
   background: #fff;
   filter: drop-shadow(-1px -2px 4px #ababab);
-  position: absolute;
-  top: 10px;
-  left: 0;
-  right: 0;
-  margin: auto;
-  z-index: 2;
+  margin: 0 auto 8px;
 `;
 
 const Button = styled.button`
@@ -32,18 +27,24 @@ const Pagination = styled.p`
   font-size: 10px;
 `;
 
-const RelativeBlock = styled.div`
-  position: relative;
+const PdfPreview = styled.div`
   width: 100%;
-//   @media screen and (min-width: 768px) {
-//     width: 612px;
-//     margin: auto;
-//   }
 `;
 
 export default function Test() {
+  const previewRef = useRef(null);
+  const [pageWidth, setPageWidth] = useState(0);
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      setPageWidth(Math.floor(entry.contentRect.width));
+    });
+
+    observer.observe(previewRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   function onDocumentLoadSuccess({ numPages }) {
     setNumPages(numPages);
@@ -63,39 +64,37 @@ export default function Test() {
   }
 
   return (
-    <>
-      <RelativeBlock>
-        <Document
-          file={`${process.env.PUBLIC_URL}/paolojayyasay_cv_2026.pdf`}
-          //   file={myCV}
-          onLoadSuccess={onDocumentLoadSuccess}
-          loading="Loading CV..."
-          renderMode="canvas"
-          className="pdfSize"
-          style={{ position: "relative" }}
-        >
-          <Page pageNumber={pageNumber} />
-        </Document>
+    <PdfPreview ref={previewRef}>
+      {numPages > 1 && (
         <Flex>
           <Button
             type="button"
+            aria-label="Previous CV page"
             disabled={pageNumber <= 1}
             onClick={previousPage}
           >
             <HiArrowSmLeft />
           </Button>
-          <Pagination>
-            Page {pageNumber || (numPages ? 1 : "--")} of {numPages || "--"}
-          </Pagination>
+          <Pagination>Page {pageNumber} of {numPages}</Pagination>
           <Button
             type="button"
+            aria-label="Next CV page"
             disabled={pageNumber >= numPages}
             onClick={nextPage}
           >
             <HiArrowSmRight />
           </Button>
         </Flex>
-      </RelativeBlock>
-    </>
+      )}
+      <Document
+        file={`${process.env.PUBLIC_URL}/paolojayyasay_cv_2027.pdf`}
+        onLoadSuccess={onDocumentLoadSuccess}
+        loading="Loading CV..."
+      >
+        {pageWidth > 0 && (
+          <Page pageNumber={pageNumber} width={pageWidth} />
+        )}
+      </Document>
+    </PdfPreview>
   );
 }
